@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMD Clothing - Premium Formal Trousers | Polo Fit</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Root Variables for Professional Color System */
+        :root {
+            --primary: #0f766e;
+            --primary-light: #14b8a6;
+            --primary-dark: #0d5c55;
+            --secondary: #0891b2;
+            --accent: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+        }
+
+        /* Professional Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.85;
+            }
+        }
+
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-5deg) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0) scale(1);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .slide-in {
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .scale-in {
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+
+        .rotate-in {
+            animation: rotateIn 0.7s ease-out forwards;
+        }
+
+        .img-zoom {
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
+            overflow: hidden;
+        }
+
+        .img-zoom:hover {
+            transform: scale(1.08);
+            filter: brightness(1.05);
+        }
+
+        .thumbnail-img {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .thumbnail-img:hover {
+            transform: scale(1.1) translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        .size-btn {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .size-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(103, 126, 234, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .size-btn:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        .size-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(103, 126, 234, 0.4);
+        }
+
+        .size-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .color-option {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .color-option::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .color-option:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .color-option:hover::after {
+            opacity: 0.3;
+        }
+
+        .color-option.selected {
+            box-shadow: 0 0 0 3px white, 0 0 0 5px #1f2937;
+            transform: scale(1.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .sticky-header {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.3s ease;
+        }
+
+        .gradient-text:hover {
+            background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-badge {
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .product-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .icon-btn {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .action-btn {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(103, 126, 234, 0.5);
+        }
+
+        .action-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .feature-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .review-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(103, 126, 234, 0.2);
+        }
+
+        .breadcrumb-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .breadcrumb-link:hover {
+            color: #667eea;
+            transform: translateX(3px);
+        }
+
+        .price-container {
+            transition: all 0.4s ease;
+        }
+
+        .price-container:hover {
+            transform: scale(1.02);
+        }
+
+        .spec-row {
+            transition: all 0.3s ease;
+        }
+
+        .spec-row:hover {
+            background: #f9fafb;
+            transform: translateX(5px);
+        }
+
+        .social-icon {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.15) rotate(5deg);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .footer-link {
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            transform: translateX(5px);
+            color: #667eea;
+        }
+
+        .cart-badge {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .floating-badge {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .shimmer-effect {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+        .stagger-7 { animation-delay: 0.7s; }
+        .stagger-8 { animation-delay: 0.8s; }
+
+        .tab-btn {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tab-btn:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-color: #667eea !important;
+        }
+
+        .tab-content {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.4s ease, max-height 0.4s ease;
+        }
+
+        .tab-content.active {
+            opacity: 1;
+            max-height: 2000px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Sign-up Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            animation: slideInDown 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .product-recommendation-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .product-recommendation-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(103, 126, 234, 0.3);
+        }
+
+        .input-field {
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(103, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Sign-up Modal -->
+    <div id="signupModal" class="modal-overlay">
+        <div class="modal-content bg-white rounded-3xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="bg-gradient-to-br from-purple-600 to-indigo-600 p-8 text-white relative">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <span class="text-3xl font-bold gradient-text">DMD</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-4 mb-2">
+                        <h2 class="text-3xl font-bold">Welcome to DMD Clothing!</h2>
+                        <button onclick="closeSignupModal()" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm p-2 rounded-full text-white hover:scale-110 hover:rotate-90 transition-all duration-300 shadow-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-white/90">Sign up for exclusive deals & offers</p>
+                </div>
+            </div>
+            <div class="p-8">
+                <form id="signupForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                        <input type="text" placeholder="Enter your name" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                        <input type="email" placeholder="Enter your email" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" placeholder="Enter your phone" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                        <input type="password" placeholder="Create password" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="terms" class="w-4 h-4 accent-purple-600" required>
+                        <label for="terms" class="text-sm text-gray-600">I agree to Terms & Conditions</label>
+                    </div>
+                    <button type="submit" class="action-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl">
+                        Create Account
+                    </button>
+                </form>
+                <div class="text-center mt-6">
+                    <p class="text-sm text-gray-600">Already have an account? <a href="#" class="text-purple-600 font-semibold hover:underline">Sign In</a></p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <p class="text-center text-sm text-gray-600 mb-4">Or continue with</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-gray-200 rounded-xl hover:border-purple-600 transition">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                            <span class="text-sm font-semibold">Google</span>
+                        </button>
+                        <button class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-gray-200 rounded-xl hover:border-purple-600 transition">
+                            <svg class="w-5 h-5" fill="#1877F2" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            <span class="text-sm font-semibold">Facebook</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 sticky-header border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <div class="flex items-center space-x-4 sm:space-x-8">
+                    <h1 class="text-lg sm:text-2xl font-bold gradient-text">DMD CLOTHING</h1>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#" class="text-gray-700 hover:text-gray-900 font-medium nav-link">Men</a>
+                        <a href="#" class="text-gray-700 hover:text-gray-900 font-medium nav-link">Women</a>
+                        <a href="#" class="text-gray-700 hover:text-gray-900 font-medium nav-link">New Arrivals</a>
+                        <a href="#" class="text-gray-700 hover:text-gray-900 font-medium nav-link">Sale</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3 sm:space-x-6">
+                    <button class="text-gray-700 hover:text-gray-900 icon-btn">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <button class="text-gray-700 hover:text-gray-900 icon-btn hidden sm:block">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </button>
+                    <button id="cartBtn" class="relative text-gray-700 hover:text-gray-900 icon-btn">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span id="cartCount" class="cart-badge absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Product Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Breadcrumb -->
+        <nav class="text-sm mb-8 fade-in-up">
+            <ol class="flex items-center space-x-2 text-gray-600">
+                <li><a href="#" class="hover:text-gray-900">Home</a></li>
+                <li>/</li>
+                <li><a href="#" class="hover:text-gray-900">Men</a></li>
+                <li>/</li>
+                <li><a href="#" class="hover:text-gray-900">Trousers</a></li>
+                <li>/</li>
+                <li class="text-gray-900">Polo Fit Formal Trousers</li>
+            </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <!-- Product Images -->
+            <div class="slide-in">
+                <div class="sticky top-24">
+                    <!-- Main Image -->
+                    <div class="relative bg-white rounded-2xl overflow-hidden shadow-lg mb-4 group">
+                        <img id="mainImage" src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image1-1753213250944.jpeg?format=webp" alt="DMD Clothing Formal Trousers - Charcoal Black" class="w-full h-auto object-cover img-zoom">
+                        <div class="absolute top-4 left-4 flex flex-col gap-2">
+                            <span class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold product-badge">Premium Quality</span>
+                            <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold product-badge">In Stock</span>
+                        </div>
+                        <button class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg hover:scale-110 transition">
+                            <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Previous Arrow Button -->
+                        <button onclick="previousImage()" class="slider-arrow absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-md p-4 rounded-full shadow-2xl opacity-0 group-hover:opacity-100 hover:bg-gradient-to-r hover:from-teal-500 hover:to-cyan-500 hover:text-white transition-all duration-500 hover:scale-110 hover:-translate-x-1">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Next Arrow Button -->
+                        <button onclick="nextImage()" class="slider-arrow absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-md p-4 rounded-full shadow-2xl opacity-0 group-hover:opacity-100 hover:bg-gradient-to-r hover:from-teal-500 hover:to-cyan-500 hover:text-white transition-all duration-500 hover:scale-110 hover:translate-x-1">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Image Counter -->
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span id="currentImageIndex">1</span> / 6
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail Gallery -->
+                    <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                        <div class="aspect-square bg-white rounded-lg overflow-hidden shadow cursor-pointer border-2 border-gray-800">
+                            <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image1-1753213250944.jpeg?width=200&format=webp" class="w-full h-full object-cover hover:opacity-80 transition thumbnail-img" onclick="changeImage('https://image.cdn.shpy.in/438426/CharcoalBlack_Image1-1753213250944.jpeg?width=800&format=webp')">
+                        </div>
+                        <div class="aspect-square bg-white rounded-lg overflow-hidden shadow cursor-pointer border-2 border-transparent hover:border-gray-300 transition">
+                            <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image2-1753213251611.jpeg?width=200&format=webp" class="w-full h-full object-cover hover:opacity-80 transition thumbnail-img" onclick="changeImage('https://image.cdn.shpy.in/438426/CharcoalBlack_Image2-1753213251611.jpeg?width=800&format=webp')">
+                        </div>
+                        <div class="aspect-square bg-white rounded-lg overflow-hidden shadow cursor-pointer border-2 border-transparent hover:border-gray-300 transition">
+                            <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image3-1753213252837.jpeg?width=200&format=webp" class="w-full h-full object-cover hover:opacity-80 transition thumbnail-img" onclick="changeImage('https://image.cdn.shpy.in/438426/CharcoalBlack_Image3-1753213252837.jpeg?width=800&format=webp')">
+                        </div>
+                        <div class="aspect-square bg-white rounded-lg overflow-hidden shadow cursor-pointer border-2 border-transparent hover:border-gray-300 transition">
+                            <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image4-1753213253656.jpeg?width=200&format=webp" class="w-full h-full object-cover hover:opacity-80 transition thumbnail-img" onclick="changeImage('https://image.cdn.shpy.in/438426/CharcoalBlack_Image4-1753213253656.jpeg?width=800&format=webp')">
+                        </div>
+                        <div class="aspect-square bg-white rounded-lg overflow-hidden shadow cursor-pointer border-2 border-transparent hover:border-gray-300 transition">
+                            <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image5-1753213254501.jpeg?width=200&format=webp" class="w-full h-full object-cover hover:opacity-80 transition thumbnail-img" onclick="changeImage('https://image.cdn.shpy.in/438426/CharcoalBlack_Image5-1753213254501.jpeg?width=800&format=webp')">
+                        </div>
+                        <div class="aspect-square bg-white rounded-lg overflow-hidden shadow cursor-pointer border-2 border-transparent hover:border-gray-300 transition">
+                            <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image7-1753213255124.jpeg?width=200&format=webp" class="w-full h-full object-cover hover:opacity-80 transition thumbnail-img" onclick="changeImage('https://image.cdn.shpy.in/438426/CharcoalBlack_Image7-1753213255124.jpeg?width=800&format=webp')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="fade-in-up">
+                <div class="mb-4">
+                    <span class="text-xs sm:text-sm font-semibold text-purple-600 uppercase tracking-wider">Premium Collection</span>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mt-2 mb-4">Lycra Cotton Stretchable Plain Formal Trousers</h1>
+                    <p class="text-base sm:text-lg text-gray-600 mb-4">Polo Fit Office Wear for Mens</p>
+                    
+                    <!-- Rating -->
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400 mr-2">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <span class="text-gray-600 text-sm">(4.8) • 324 Reviews</span>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-8 p-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl">
+                    <div class="flex items-baseline gap-4">
+                        <span class="text-4xl font-bold text-gray-900">₹1,299</span>
+                        <span class="text-2xl text-gray-400 line-through">₹2,499</span>
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">48% OFF</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">Inclusive of all taxes • Free Shipping</p>
+                </div>
+
+                <!-- Color Selection -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Select Color</h3>
+                    <div class="flex gap-3">
+                        <div class="color-option selected w-12 h-12 rounded-full bg-gray-800 border-2 border-white shadow-lg" data-color="charcoal-black"></div>
+                        <div class="color-option w-12 h-12 rounded-full bg-blue-900 border-2 border-white shadow-lg" data-color="navy-blue"></div>
+                        <div class="color-option w-12 h-12 rounded-full bg-gray-600 border-2 border-white shadow-lg" data-color="gray"></div>
+                        <div class="color-option w-12 h-12 rounded-full bg-stone-700 border-2 border-white shadow-lg" data-color="brown"></div>
+                        <div class="color-option w-12 h-12 rounded-full bg-black border-2 border-white shadow-lg" data-color="black"></div>
+                    </div>
+                    <p id="selectedColor" class="text-sm text-gray-600 mt-2">Selected: Charcoal Black</p>
+                </div>
+
+                <!-- Size Selection -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Select Size</h3>
+                        <a href="#" class="text-sm text-purple-600 hover:text-purple-700 font-medium">Size Guide</a>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 justify-items-center">
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">28</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">30</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">32</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">34</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">36</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-900 bg-gray-900 text-white rounded-lg font-semibold" onclick="selectSize(this)">38</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">40</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">42</button>
+                        <button class="size-btn py-3 px-4 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 hover:border-gray-900" onclick="selectSize(this)">44</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-4 mb-8">
+                    <button id="addToCartBtn" class="action-btn flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-xl font-semibold text-lg hover:from-purple-700 hover:to-indigo-700 shadow-lg">
+                        Add to Cart
+                    </button>
+                    <button onclick="showCheckout()" class="action-btn flex-1 bg-gray-900 text-white py-4 rounded-xl font-semibold text-lg hover:bg-gray-800 shadow-lg">
+                        Buy Now
+                    </button>
+                </div>
+
+                <!-- Product Features -->
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm">
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Premium Fabric</p>
+                            <p class="text-sm text-gray-600">Lycra Cotton Blend</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Stretchable</p>
+                            <p class="text-sm text-gray-600">Maximum Comfort</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm">
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Easy Returns</p>
+                            <p class="text-sm text-gray-600">7 Day Return</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm">
+                        <div class="bg-yellow-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Gift Wrap</p>
+                            <p class="text-sm text-gray-600">Available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabbed Information Section -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <!-- Tab Headers -->
+                    <div class="flex flex-wrap gap-2 border-b border-gray-200 mb-6">
+                        <button class="tab-btn active px-6 py-3 font-semibold text-gray-700 border-b-2 border-transparent transition-all" data-tab="description">
+                            Description
+                        </button>
+                        <button class="tab-btn px-6 py-3 font-semibold text-gray-700 border-b-2 border-transparent transition-all" data-tab="features">
+                            Key Features
+                        </button>
+                        <button class="tab-btn px-6 py-3 font-semibold text-gray-700 border-b-2 border-transparent transition-all" data-tab="size-chart">
+                            Size Chart
+                        </button>
+                        <button class="tab-btn px-6 py-3 font-semibold text-gray-700 border-b-2 border-transparent transition-all" data-tab="shipping">
+                            Shipping Policy
+                        </button>
+                        <button class="tab-btn px-6 py-3 font-semibold text-gray-700 border-b-2 border-transparent transition-all" data-tab="returns">
+                            Return / Exchange
+                        </button>
+                        <button class="tab-btn px-6 py-3 font-semibold text-gray-700 border-b-2 border-transparent transition-all" data-tab="vendor">
+                            Vendor Details
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content-wrapper">
+                        <!-- Description Tab -->
+                        <div id="description" class="tab-content active">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Product Description</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                Elevate your formal wardrobe with these premium Lycra Cotton Stretchable Formal Trousers from DMD Clothing. Designed with the modern professional in mind, these trousers offer the perfect blend of style, comfort, and functionality.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                The innovative Polo Fit design ensures a sleek, tailored appearance while the stretchable lycra-cotton blend fabric provides exceptional comfort throughout your workday. Whether you're in back-to-back meetings or attending important events, these trousers will keep you looking sharp and feeling comfortable.
+                            </p>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>Premium Lycra Cotton Blend - Soft, breathable, and stretchable</li>
+                                <li>Polo Fit Design - Modern, tailored appearance</li>
+                                <li>Perfect for office wear and formal occasions</li>
+                                <li>Easy to maintain - Machine washable</li>
+                                <li>Available in multiple sizes and colors</li>
+                                <li>Wrinkle-resistant fabric for all-day freshness</li>
+                            </ul>
+                        </div>
+
+                        <!-- Key Features Tab -->
+                        <div id="features" class="tab-content hidden">
+                            <h3 class="text-xl font-bold text-gray-900 mb-6">Key Features</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="flex gap-4 p-4 bg-gradient-to-r from-purple-50 to-transparent rounded-lg">
+                                    <div class="bg-purple-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Premium Fabric Quality</h4>
+                                        <p class="text-gray-600 text-sm">Made from high-quality Lycra Cotton blend fabric that's soft, breathable, and durable for long-lasting wear.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-gradient-to-r from-blue-50 to-transparent rounded-lg">
+                                    <div class="bg-blue-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Stretchable Comfort</h4>
+                                        <p class="text-gray-600 text-sm">Advanced stretchable technology ensures maximum comfort and flexibility throughout your day.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-gradient-to-r from-green-50 to-transparent rounded-lg">
+                                    <div class="bg-green-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Polo Fit Design</h4>
+                                        <p class="text-gray-600 text-sm">Expertly tailored Polo Fit ensures a modern, sleek silhouette that looks professional.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-gradient-to-r from-orange-50 to-transparent rounded-lg">
+                                    <div class="bg-orange-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Easy Care</h4>
+                                        <p class="text-gray-600 text-sm">Machine washable and wrinkle-resistant for hassle-free maintenance and all-day freshness.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-gradient-to-r from-indigo-50 to-transparent rounded-lg">
+                                    <div class="bg-indigo-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">All-Day Comfort</h4>
+                                        <p class="text-gray-600 text-sm">Perfect for long office hours, meetings, and formal events with superior comfort.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-gradient-to-r from-pink-50 to-transparent rounded-lg">
+                                    <div class="bg-pink-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Versatile Style</h4>
+                                        <p class="text-gray-600 text-sm">Available in multiple colors to match any shirt or occasion, from office to events.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Size Chart Tab -->
+                        <div id="size-chart" class="tab-content hidden">
+                            <h3 class="text-xl font-bold text-gray-900 mb-6">Size Chart</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+                                            <th class="py-3 px-4 text-left rounded-tl-lg">Size</th>
+                                            <th class="py-3 px-4 text-center">Waist (inches)</th>
+                                            <th class="py-3 px-4 text-center">Hip (inches)</th>
+                                            <th class="py-3 px-4 text-center">Length (inches)</th>
+                                            <th class="py-3 px-4 text-center rounded-tr-lg">Thigh (inches)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white">
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">28</td>
+                                            <td class="py-3 px-4 text-center">28</td>
+                                            <td class="py-3 px-4 text-center">36</td>
+                                            <td class="py-3 px-4 text-center">40</td>
+                                            <td class="py-3 px-4 text-center">20</td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">30</td>
+                                            <td class="py-3 px-4 text-center">30</td>
+                                            <td class="py-3 px-4 text-center">38</td>
+                                            <td class="py-3 px-4 text-center">40</td>
+                                            <td class="py-3 px-4 text-center">21</td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">32</td>
+                                            <td class="py-3 px-4 text-center">32</td>
+                                            <td class="py-3 px-4 text-center">40</td>
+                                            <td class="py-3 px-4 text-center">41</td>
+                                            <td class="py-3 px-4 text-center">22</td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">34</td>
+                                            <td class="py-3 px-4 text-center">34</td>
+                                            <td class="py-3 px-4 text-center">42</td>
+                                            <td class="py-3 px-4 text-center">41</td>
+                                            <td class="py-3 px-4 text-center">23</td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">36</td>
+                                            <td class="py-3 px-4 text-center">36</td>
+                                            <td class="py-3 px-4 text-center">44</td>
+                                            <td class="py-3 px-4 text-center">42</td>
+                                            <td class="py-3 px-4 text-center">24</td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">38</td>
+                                            <td class="py-3 px-4 text-center">38</td>
+                                            <td class="py-3 px-4 text-center">46</td>
+                                            <td class="py-3 px-4 text-center">42</td>
+                                            <td class="py-3 px-4 text-center">25</td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">40</td>
+                                            <td class="py-3 px-4 text-center">40</td>
+                                            <td class="py-3 px-4 text-center">48</td>
+                                            <td class="py-3 px-4 text-center">43</td>
+                                            <td class="py-3 px-4 text-center">26</td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold">42</td>
+                                            <td class="py-3 px-4 text-center">42</td>
+                                            <td class="py-3 px-4 text-center">50</td>
+                                            <td class="py-3 px-4 text-center">43</td>
+                                            <td class="py-3 px-4 text-center">27</td>
+                                        </tr>
+                                        <tr class="hover:bg-purple-50 transition">
+                                            <td class="py-3 px-4 font-semibold rounded-bl-lg">44</td>
+                                            <td class="py-3 px-4 text-center">44</td>
+                                            <td class="py-3 px-4 text-center">52</td>
+                                            <td class="py-3 px-4 text-center">44</td>
+                                            <td class="py-3 px-4 text-center rounded-br-lg">28</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-600">
+                                <p class="text-sm text-gray-700"><strong>Note:</strong> All measurements are in inches. For best fit, please measure yourself and compare with the size chart. If you're between sizes, we recommend sizing up.</p>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Policy Tab -->
+                        <div id="shipping" class="tab-content hidden">
+                            <h3 class="text-xl font-bold text-gray-900 mb-6">Shipping Policy</h3>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="bg-green-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Free Shipping</h4>
+                                        <p class="text-gray-600">Enjoy free shipping on all orders above ₹999. No minimum order value required for this product!</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="bg-blue-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Delivery Time</h4>
+                                        <p class="text-gray-600">Standard delivery takes 5-7 business days. Express delivery available in select cities (2-3 business days).</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="bg-purple-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Order Tracking</h4>
+                                        <p class="text-gray-600">Track your order in real-time with our tracking system. You'll receive a tracking number via email/SMS once shipped.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="bg-indigo-600 p-3 rounded-lg h-fit">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-2">Pan India Delivery</h4>
+                                        <p class="text-gray-600">We deliver to all major cities and towns across India. Cash on Delivery available for select locations.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Return/Exchange Tab -->
+                        <div id="returns" class="tab-content hidden">
+                            <h3 class="text-xl font-bold text-gray-900 mb-6">Return / Exchange Policy</h3>
+                            <div class="space-y-6">
+                                <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-600">
+                                    <h4 class="font-bold text-gray-900 mb-2">✓ 7-Day Easy Returns</h4>
+                                    <p class="text-gray-700">We offer hassle-free returns within 7 days of delivery. Product must be unused, unwashed, and in original packaging with tags intact.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 mb-3">Return Process:</h4>
+                                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                        <li>Contact our customer support within 7 days of delivery</li>
+                                        <li>Provide order number and reason for return</li>
+                                        <li>Pack the product in original packaging</li>
+                                        <li>Our courier partner will pick up from your doorstep</li>
+                                        <li>Refund will be processed within 5-7 business days after quality check</li>
+                                    </ol>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 mb-3">Exchange Policy:</h4>
+                                    <ul class="space-y-2 text-gray-700">
+                                        <li class="flex gap-2">
+                                            <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                            <span>Free size exchange available for the same product</span>
+                                        </li>
+                                        <li class="flex gap-2">
+                                            <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                            <span>Color exchange subject to availability</span>
+                                        </li>
+                                        <li class="flex gap-2">
+                                            <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                            <span>Exchange processed within 7-10 business days</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-600">
+                                    <h4 class="font-bold text-gray-900 mb-2">⚠️ Non-Returnable Conditions:</h4>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li>• Products that are washed, altered, or damaged</li>
+                                        <li>• Products without original tags and packaging</li>
+                                        <li>• Products purchased during sale (unless defective)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vendor Details Tab -->
+                        <div id="vendor" class="tab-content hidden">
+                            <h3 class="text-xl font-bold text-gray-900 mb-6">Vendor Details</h3>
+                            <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 mb-6">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-3xl font-bold w-16 h-16 rounded-full flex items-center justify-center">
+                                        DMD
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-bold gradient-text">DMD CLOTHING</h4>
+                                        <p class="text-gray-600">Premium Fashion Brand</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900 mb-2">Company Name</h5>
+                                        <p class="text-gray-700">DMD Clothing Private Limited</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900 mb-2">Registered Address</h5>
+                                        <p class="text-gray-700">123, Fashion Street, Textile Hub<br>Mumbai, Maharashtra 400001<br>India</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900 mb-2">Customer Support</h5>
+                                        <p class="text-gray-700">
+                                            Email: support@dmdclothing.com<br>
+                                            Phone: +91 98765 43210<br>
+                                            Timings: Mon-Sat, 10 AM - 7 PM
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900 mb-2">About Us</h5>
+                                        <p class="text-gray-700">DMD Clothing is a premium fashion brand specializing in high-quality formal and casual wear for men and women. Established in 2015, we are committed to providing stylish, comfortable, and durable clothing at affordable prices.</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900 mb-2">GST Number</h5>
+                                        <p class="text-gray-700">27XXXXX1234X1ZX</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900 mb-2">Country of Origin</h5>
+                                        <p class="text-gray-700">Made in India 🇮🇳</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specifications -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Specifications</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border-b border-gray-200 pb-3 spec-row">
+                            <p class="text-sm text-gray-600">Fabric</p>
+                            <p class="font-semibold text-gray-900">Lycra Cotton Blend</p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-3 spec-row">
+                            <p class="text-sm text-gray-600">Fit</p>
+                            <p class="font-semibold text-gray-900">Polo Fit</p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-3 spec-row">
+                            <p class="text-sm text-gray-600">Pattern</p>
+                            <p class="font-semibold text-gray-900">Plain</p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-3 spec-row">
+                            <p class="text-sm text-gray-600">Occasion</p>
+                            <p class="font-semibold text-gray-900">Formal / Office</p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-3 spec-row">
+                            <p class="text-sm text-gray-600">Care</p>
+                            <p class="font-semibold text-gray-900">Machine Wash</p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-3 spec-row">
+                            <p class="text-sm text-gray-600">Country of Origin</p>
+                            <p class="font-semibold text-gray-900">India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Reviews & Ratings -->
+        <div class="mb-16">
+            <div class="text-center mb-8 fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Customer Reviews & Ratings</h2>
+                <p class="text-gray-600 text-lg">See what our customers are saying</p>
+            </div>
+
+            <!-- Compact Rating Summary with Click to Expand -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="text-center">
+                            <div class="text-5xl font-black text-gray-900 mb-2">4.8</div>
+                            <div class="flex text-yellow-400 mb-1">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            </div>
+                            <p class="text-xs text-gray-600">324 Reviews</p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-semibold w-8">5★</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-yellow-400 h-full rounded-full" style="width: 78%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600 w-8">252</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-semibold w-8">4★</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-yellow-400 h-full rounded-full" style="width: 15%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600 w-8">48</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-semibold w-8">3★</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-yellow-400 h-full rounded-full" style="width: 5%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600 w-8">16</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-semibold w-8">2★</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-orange-400 h-full rounded-full" style="width: 2%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600 w-8">6</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-semibold w-8">1★</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-red-400 h-full rounded-full" style="width: 1%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600 w-8">2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="toggleAnalysis()" id="analysisToggleBtn" class="action-btn px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl flex items-center gap-2">
+                        <span>View Analysis</span>
+                        <svg id="analysisArrow" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Detailed Analysis (Hidden by Default) -->
+                <div id="detailedAnalysis" class="hidden mt-6 pt-6 border-t border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-3">Quality Breakdown</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-700">Fabric Quality</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-full rounded-full" style="width: 95%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-10">95%</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-700">Fit & Comfort</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-full rounded-full" style="width: 92%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-10">92%</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-700">Value for Money</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-full rounded-full" style="width: 97%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-10">97%</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-700">Durability</span>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-full rounded-full" style="width: 90%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-10">90%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-3">Customer Sentiment</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                                    <div class="text-2xl">😍</div>
+                                    <div>
+                                        <p class="font-semibold text-green-700">Excellent</p>
+                                        <p class="text-xs text-green-600">252 customers (78%)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                                    <div class="text-2xl">👍</div>
+                                    <div>
+                                        <p class="font-semibold text-blue-700">Good</p>
+                                        <p class="text-xs text-blue-600">48 customers (15%)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                                    <div class="text-2xl">😐</div>
+                                    <div>
+                                        <p class="font-semibold text-gray-700">Average & Below</p>
+                                        <p class="text-xs text-gray-600">24 customers (7%)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Written Customer Reviews -->
+            <div class="space-y-6 mb-8">
+                <!-- Review 1 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300 stagger-1">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-purple-500 to-indigo-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            RK
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Rajesh Kumar</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 36</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Excellent Quality and Perfect Fit!</h5>
+                            <p class="text-gray-700 text-sm mb-3">The fabric quality is outstanding! The lycra cotton blend is super comfortable and stretchable. I wore it for 12 hours at work and didn't feel any discomfort. The polo fit is perfect - not too tight, not too loose. Highly recommended for office wear!</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 2 days ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (24)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300 stagger-2">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-blue-500 to-cyan-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            AS
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Amit Sharma</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 38</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Best Formal Trousers Under ₹1500</h5>
+                            <p class="text-gray-700 text-sm mb-3">Amazing value for money! The material is premium and the stitching is perfect. I've washed it twice already and there's no color fading. The charcoal black shade looks very professional. DMD Clothing has gained a loyal customer!</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 5 days ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (18)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300 stagger-3">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-green-500 to-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            VJ
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Vikram Joshi</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 34</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Super Comfortable for Daily Wear</h5>
+                            <p class="text-gray-700 text-sm mb-3">I was looking for comfortable formal trousers for my office and these exceeded my expectations. The stretchable fabric makes it easy to move around. Perfect for those long meetings and travel days. Will definitely order more colors!</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 1 week ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (31)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300 stagger-4">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-orange-500 to-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            PM
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Priya Mehta</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 32</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★☆
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Good Purchase, Size Runs Slightly Large</h5>
+                            <p class="text-gray-700 text-sm mb-3">Bought it for my husband and he loves the quality. Only thing is the size runs slightly larger than expected. I ordered size 32 but it fits more like 34. Other than that, the trouser is excellent quality and looks very premium.</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 1 week ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (15)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300 stagger-5">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-pink-500 to-purple-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            SK
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Sanjay Kapoor</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 40</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Premium Look at Budget Price!</h5>
+                            <p class="text-gray-700 text-sm mb-3">Impressed with the finish and feel of the fabric. The charcoal black color is rich and doesn't look cheap at all. Got so many compliments at office. Fast delivery and excellent packaging too. DMD Clothing is now my go-to brand for formals.</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 2 weeks ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (42)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300 stagger-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-indigo-500 to-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            MA
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Mohit Agarwal</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 38</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Wrinkle-Free and Easy to Maintain</h5>
+                            <p class="text-gray-700 text-sm mb-3">As someone who travels frequently for work, these trousers are a blessing. They don't wrinkle easily and even after sitting for hours in flights, they still look crisp. Machine washable and dries quickly. Best investment for professionals!</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 3 weeks ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (27)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Reviews (Hidden by default) -->
+            <div id="moreReviews" class="hidden space-y-6">
+                <!-- Review 7 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-teal-500 to-cyan-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            AK
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Arjun Khanna</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 36</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Perfect for Hot Weather!</h5>
+                            <p class="text-gray-700 text-sm mb-3">Living in Mumbai, I needed breathable formal trousers. These are perfect! The lycra cotton fabric keeps me cool even in humid conditions. Great fit and the charcoal black color goes with everything.</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 3 weeks ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (19)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 8 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-rose-500 to-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            RP
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Rahul Patil</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 34</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Highly Recommended for Professionals</h5>
+                            <p class="text-gray-700 text-sm mb-3">Ordered 3 pairs in different colors. Quality is consistent across all. Perfect for daily office wear. The polo fit gives a modern look without being too slim. Great value for money!</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 1 month ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (33)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 9 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            NK
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Nikhil Kumar</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 40</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★☆
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Good Quality, Could Be Better</h5>
+                            <p class="text-gray-700 text-sm mb-3">The trouser is good quality and comfortable. Only complaint is that it attracts lint easily. Need to use a lint roller frequently. Otherwise, it's a solid purchase for the price.</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 1 month ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (12)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 10 -->
+                <div class="review-card bg-white rounded-xl shadow-lg p-6 border-2 border-transparent hover:border-purple-300">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-violet-500 to-purple-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                            SM
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Suresh Menon</h4>
+                                    <p class="text-sm text-gray-600">Verified Purchase • Size 38</p>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <h5 class="font-semibold text-gray-900 mb-2">Best Purchase This Year!</h5>
+                            <p class="text-gray-700 text-sm mb-3">Absolutely love these trousers! The fit is impeccable and the fabric quality is top-notch. I've received so many compliments. DMD Clothing has won me over. Will buy more!</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-500">
+                                <span>Posted 1 month ago</span>
+                                <button class="text-purple-600 hover:text-purple-700 font-semibold">Helpful (38)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-8">
+                <button id="loadMoreBtn" onclick="loadMoreReviews()" class="action-btn px-10 py-4 bg-white text-gray-700 border-2 border-gray-300 rounded-xl font-bold text-lg hover:border-purple-600 hover:bg-purple-50 hover:text-purple-700 shadow-lg">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                    Load More Reviews
+                </button>
+            </div>
+
+            <!-- Write a Review Button -->
+            <div class="text-center mt-8">
+                <button id="writeReviewBtn" onclick="toggleReviewForm()" class="action-btn px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                    </svg>
+                    Write a Review
+                </button>
+            </div>
+
+            <!-- Review Form (Hidden by default - Compact Version) -->
+            <div id="reviewForm" class="hidden mt-6">
+                <div class="bg-white rounded-xl shadow-lg p-6 max-w-3xl mx-auto border border-purple-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-900">Share Your Experience</h3>
+                        <button type="button" onclick="toggleReviewForm()" class="text-gray-400 hover:text-gray-600 hover:rotate-90 transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <form id="reviewSubmitForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1">Your Name *</label>
+                                <input type="text" placeholder="Enter name" class="input-field w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none bg-white" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1">Email *</label>
+                                <input type="email" placeholder="Your email" class="input-field w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none bg-white" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-2">Your Rating *</label>
+                            <div class="flex gap-1">
+                                <button type="button" class="star-rating text-3xl text-gray-300 hover:text-yellow-400 transition-all duration-200 hover:scale-110" data-rating="1">★</button>
+                                <button type="button" class="star-rating text-3xl text-gray-300 hover:text-yellow-400 transition-all duration-200 hover:scale-110" data-rating="2">★</button>
+                                <button type="button" class="star-rating text-3xl text-gray-300 hover:text-yellow-400 transition-all duration-200 hover:scale-110" data-rating="3">★</button>
+                                <button type="button" class="star-rating text-3xl text-gray-300 hover:text-yellow-400 transition-all duration-200 hover:scale-110" data-rating="4">★</button>
+                                <button type="button" class="star-rating text-3xl text-gray-300 hover:text-yellow-400 transition-all duration-200 hover:scale-110" data-rating="5">★</button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Review Title *</label>
+                            <input type="text" placeholder="e.g., 'Excellent Quality!'" class="input-field w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none bg-white" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Your Review *</label>
+                            <textarea rows="3" placeholder="Share your thoughts..." class="input-field w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none resize-none bg-white" required></textarea>
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="verifiedPurchase" class="w-4 h-4 accent-purple-600">
+                            <label for="verifiedPurchase" class="text-xs text-gray-600">I confirm this is a verified purchase</label>
+                        </div>
+                        
+                        <div class="flex gap-3 pt-2">
+                            <button type="submit" class="action-btn flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-2.5 rounded-lg font-semibold text-sm shadow-md hover:shadow-lg">
+                                Submit Review
+                            </button>
+                            <button type="button" onclick="toggleReviewForm()" class="flex-1 bg-gray-100 text-gray-700 py-2.5 rounded-lg font-semibold text-sm hover:bg-gray-200 transition">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- You May Also Like Section -->
+        <div class="mb-16">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">You May Also Like</h2>
+                <p class="text-gray-600 text-lg">Similar products just for you</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Recommendation 1 -->
+                <div class="product-recommendation-card bg-white rounded-2xl shadow-lg overflow-hidden stagger-1">
+                    <div class="relative">
+                        <img src="https://th.bing.com/th/id/OPAC.DmazgCilgALjCw474C474?w=400&h=400&c=17&o=5&dpr=1.3&pid=21.1" alt="Navy Blue Formal Trouser" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">NEW</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-900 mb-2">Navy Blue Formal Trouser</h3>
+                        <p class="text-sm text-gray-600 mb-3">Premium Polo Fit</p>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex text-yellow-400 text-sm">
+                                ★★★★★
+                            </div>
+                            <span class="text-xs text-gray-500">(4.7)</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-2xl font-bold text-gray-900">₹1,299</span>
+                            <span class="text-sm text-gray-400 line-through">₹2,499</span>
+                        </div>
+                        <button class="action-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:shadow-lg">
+                            Quick View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Recommendation 2 -->
+                <div class="product-recommendation-card bg-white rounded-2xl shadow-lg overflow-hidden stagger-2">
+                    <div class="relative">
+                        <img src="https://th.bing.com/th?id=OPAC.ff4%2bI2HwIS0T1Q474C474&w=400&h=400&c=17&o=5&dpr=1.3&pid=21.1" alt="Gray Formal Trouser" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold">SALE</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-900 mb-2">Gray Formal Trouser</h3>
+                        <p class="text-sm text-gray-600 mb-3">Premium Polo Fit</p>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex text-yellow-400 text-sm">
+                                ★★★★★
+                            </div>
+                            <span class="text-xs text-gray-500">(4.9)</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-2xl font-bold text-gray-900">₹1,199</span>
+                            <span class="text-sm text-gray-400 line-through">₹2,399</span>
+                        </div>
+                        <button class="action-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:shadow-lg">
+                            Quick View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Recommendation 3 -->
+                <div class="product-recommendation-card bg-white rounded-2xl shadow-lg overflow-hidden stagger-3">
+                    <div class="relative">
+                        <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image1-1753213250944.jpeg?format=webp&width=400" alt="Black Formal Trouser" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">TRENDING</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-900 mb-2">Black Formal Trouser</h3>
+                        <p class="text-sm text-gray-600 mb-3">Premium Polo Fit</p>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex text-yellow-400 text-sm">
+                                ★★★★★
+                            </div>
+                            <span class="text-xs text-gray-500">(4.8)</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-2xl font-bold text-gray-900">₹1,299</span>
+                            <span class="text-sm text-gray-400 line-through">₹2,499</span>
+                        </div>
+                        <button class="action-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:shadow-lg">
+                            Quick View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Recommendation 4 -->
+                <div class="product-recommendation-card bg-white rounded-2xl shadow-lg overflow-hidden stagger-4">
+                    <div class="relative">
+                        <img src="https://th.bing.com/th/id/OPAC.tucdfm6GRrllIw474C474?w=400&h=400&c=17&o=5&dpr=1.3&pid=21.1" alt="Brown Formal Trouser" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">BEST SELLER</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-900 mb-2">Brown Formal Trouser</h3>
+                        <p class="text-sm text-gray-600 mb-3">Premium Polo Fit</p>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex text-yellow-400 text-sm">
+                                ★★★★★
+                            </div>
+                            <span class="text-xs text-gray-500">(4.6)</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-2xl font-bold text-gray-900">₹1,349</span>
+                            <span class="text-sm text-gray-400 line-through">₹2,599</span>
+                        </div>
+                        <button class="action-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:shadow-lg">
+                            Quick View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Details Section -->
+        <div class="mb-16">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Payment Options</h2>
+                <p class="text-gray-600 text-lg">Safe and secure payment methods</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <!-- Accepted Payment Methods -->
+                <div class="mb-10">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                            </svg>
+                        </div>
+                        Accepted Payment Methods
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="payment-card feature-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 text-center border-2 border-blue-200">
+                            <div class="text-4xl mb-3">💳</div>
+                            <p class="font-bold text-gray-900">Credit Card</p>
+                            <p class="text-xs text-gray-600 mt-1">Visa, Mastercard</p>
+                        </div>
+                        <div class="payment-card feature-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 text-center border-2 border-purple-200">
+                            <div class="text-4xl mb-3">💳</div>
+                            <p class="font-bold text-gray-900">Debit Card</p>
+                            <p class="text-xs text-gray-600 mt-1">All major banks</p>
+                        </div>
+                        <div class="payment-card feature-card bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 text-center border-2 border-green-200">
+                            <div class="text-4xl mb-3">📱</div>
+                            <p class="font-bold text-gray-900">UPI</p>
+                            <p class="text-xs text-gray-600 mt-1">GPay, PhonePe, Paytm</p>
+                        </div>
+                        <div class="payment-card feature-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 text-center border-2 border-orange-200">
+                            <div class="text-4xl mb-3">💰</div>
+                            <p class="font-bold text-gray-900">Cash on Delivery</p>
+                            <p class="text-xs text-gray-600 mt-1">Pay at doorstep</p>
+                        </div>
+                        <div class="payment-card feature-card bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl p-6 text-center border-2 border-indigo-200">
+                            <div class="text-4xl mb-3">🏦</div>
+                            <p class="font-bold text-gray-900">Net Banking</p>
+                            <p class="text-xs text-gray-600 mt-1">All banks supported</p>
+                        </div>
+                        <div class="payment-card feature-card bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl p-6 text-center border-2 border-pink-200">
+                            <div class="text-4xl mb-3">💼</div>
+                            <p class="font-bold text-gray-900">Wallets</p>
+                            <p class="text-xs text-gray-600 mt-1">Paytm, Mobikwik</p>
+                        </div>
+                        <div class="payment-card feature-card bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl p-6 text-center border-2 border-yellow-200">
+                            <div class="text-4xl mb-3">⏰</div>
+                            <p class="font-bold text-gray-900">EMI</p>
+                            <p class="text-xs text-gray-600 mt-1">Easy installments</p>
+                        </div>
+                        <div class="payment-card feature-card bg-gradient-to-br from-teal-50 to-teal-100 rounded-xl p-6 text-center border-2 border-teal-200">
+                            <div class="text-4xl mb-3">🎁</div>
+                            <p class="font-bold text-gray-900">Gift Cards</p>
+                            <p class="text-xs text-gray-600 mt-1">Redeem here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Security Features -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="flex gap-4 items-start p-5 bg-gradient-to-r from-green-50 to-transparent rounded-xl border-l-4 border-green-500">
+                        <div class="bg-green-500 p-3 rounded-lg flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">100% Secure Payments</h4>
+                            <p class="text-sm text-gray-600">SSL encrypted transactions with PCI DSS compliance</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start p-5 bg-gradient-to-r from-blue-50 to-transparent rounded-xl border-l-4 border-blue-500">
+                        <div class="bg-blue-500 p-3 rounded-lg flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Buyer Protection</h4>
+                            <p class="text-sm text-gray-600">Money-back guarantee if product doesn't match description</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start p-5 bg-gradient-to-r from-purple-50 to-transparent rounded-xl border-l-4 border-purple-500">
+                        <div class="bg-purple-500 p-3 rounded-lg flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Easy Refunds</h4>
+                            <p class="text-sm text-gray-600">Quick refund processing within 5-7 business days</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trusted Payment Partners -->
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                    <h4 class="font-bold text-gray-900 mb-4 text-center">Trusted Payment Partners</h4>
+                    <div class="flex flex-wrap justify-center items-center gap-6">
+                        <div class="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 font-bold text-blue-600">VISA</div>
+                        <div class="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 font-bold text-orange-600">Mastercard</div>
+                        <div class="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 font-bold text-blue-700">Rupay</div>
+                        <div class="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 font-bold text-purple-600">PhonePe</div>
+                        <div class="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 font-bold text-green-600">Google Pay</div>
+                        <div class="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 font-bold text-blue-500">Paytm</div>
+                        <div class="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 font-bold text-indigo-600">Razorpay</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">DMD CLOTHING</h3>
+                    <p class="text-gray-400 text-sm">Premium quality clothing for the modern professional.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-white transition">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition">Track Order</a></li>
+                        <li><a href="#" class="hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 DMD Clothing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Checkout Page (Hidden by default) -->
+    <div id="checkoutPage" class="hidden fixed top-0 left-0 w-full h-full bg-gray-50 z-[10000] overflow-y-auto">
+        <!-- Offer Banner -->
+        <div class="bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 text-center">
+            <p class="text-sm font-semibold">⏰ Payday Offer: 50% off sitewide ends in 72 hrs  | 7 days easy return | Cash On Delivery Available | Free Shipping | Additional Discount on Online Payment</p>
+        </div>
+
+        <!-- Header -->
+        <div class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <button onclick="closeCheckout()" class="text-gray-600 hover:text-gray-900">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <h1 class="text-2xl font-bold gradient-text">DMD CLOTHING</h1>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-semibold">Shopping Cart → Review Order → Create User</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column - User & Address Form -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Login Section -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-xl font-bold text-gray-900">1. Login</h2>
+                            <span class="text-sm text-purple-600 font-semibold">Already an existing user? <a href="#" class="underline">Sign In</a></span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Name *</label>
+                                <input type="text" placeholder="Enter your name" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Mobile Number *</label>
+                                <input type="tel" placeholder="Enter mobile number" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Section -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">2. Delivery Address</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Name *</label>
+                                <input type="text" placeholder="Full name" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Mobile Number</label>
+                                <input type="tel" placeholder="10-digit mobile number" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Address *</label>
+                                <textarea rows="3" placeholder="House No., Building Name, Street, Area" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none resize-none" required></textarea>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Pin Code *</label>
+                                    <input type="text" placeholder="6-digit PIN" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">City *</label>
+                                    <input type="text" placeholder="City" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">State *</label>
+                                <input type="text" placeholder="State" class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Section -->
+                    <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl shadow-lg p-6 border-2 border-purple-200">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">3. Apply Coupon</h2>
+                        <div class="flex gap-3">
+                            <input type="text" placeholder="Enter coupon code" class="input-field flex-1 px-4 py-3 border-2 border-purple-300 rounded-xl focus:outline-none bg-white">
+                            <button class="action-btn px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-semibold hover:shadow-lg">Apply</button>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">💡 Check Coupon Codes on Checkout Page</p>
+                    </div>
+                </div>
+
+                <!-- Right Column - Order Summary -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
+                        
+                        <!-- Product Item -->
+                        <div class="border-b border-gray-200 pb-4 mb-4">
+                            <div class="flex gap-4">
+                                <img src="https://image.cdn.shpy.in/438426/CharcoalBlack_Image1-1753213250944.jpeg?format=webp&width=100" alt="Product" class="w-20 h-20 object-cover rounded-lg">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 text-sm mb-1">Lycra Cotton Stretchable Plain Formal Trousers</h3>
+                                    <p class="text-xs text-gray-600 mb-2">Charcoal Black - Size 38</p>
+                                    <div class="flex items-center gap-3">
+                                        <button class="w-8 h-8 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100">−</button>
+                                        <span class="font-semibold">1</span>
+                                        <button class="w-8 h-8 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100">+</button>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-gray-900">₹1,349</p>
+                                    <button class="text-red-500 text-xs mt-1 hover:underline">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bill Details -->
+                        <div class="space-y-3 mb-6">
+                            <h3 class="font-bold text-gray-900 mb-3">Bill Details</h3>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Sub Total</span>
+                                <span class="font-semibold text-gray-900">₹1,349</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Discount</span>
+                                <span class="font-semibold text-green-600">− ₹0</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Shipping</span>
+                                <span class="font-semibold text-green-600">FREE</span>
+                            </div>
+                            <div class="border-t border-gray-200 pt-3 flex justify-between">
+                                <span class="font-bold text-lg text-gray-900">Payable</span>
+                                <span class="font-bold text-lg text-purple-600">₹1,349</span>
+                            </div>
+                            <div class="bg-green-50 text-green-700 text-sm p-3 rounded-lg text-center font-semibold">
+                                💰 ₹1,350 saved so far on this order
+                            </div>
+                        </div>
+
+                        <!-- Place Order Button -->
+                        <button class="action-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl">
+                            Place Order
+                        </button>
+                    </div>
+
+                    <!-- Thank You Message -->
+                    <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl shadow-lg p-6 mt-6 border-2 border-purple-200">
+                        <h3 class="font-bold text-gray-900 mb-3">Thank You for Shopping with Us!</h3>
+                        <p class="text-sm text-gray-700 mb-4">We truly value your order and the trust you've placed in us. Your support inspires us to deliver the best products and service.</p>
+                        <div class="bg-white rounded-lg p-4 mb-4">
+                            <p class="text-sm text-gray-700 mb-2"><strong>📞 Customer Support:</strong></p>
+                            <p class="text-sm text-purple-600 font-semibold">+91-7744844867 (24/7)</p>
+                            <p class="text-xs text-gray-600 mt-1">Most responsive: 8:00 AM – 7:00 PM IST</p>
+                        </div>
+                        <div class="text-sm text-gray-700 space-y-2">
+                            <p><strong>📦 Processing:</strong> 24–48 hours</p>
+                            <p><strong>🚚 Shipping:</strong> 72–96 hours after dispatch</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer in Checkout -->
+        <footer class="bg-gray-900 text-white py-8 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-6">
+                    <div class="flex items-center justify-center gap-4 mb-4">
+                        <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-2xl font-bold w-12 h-12 rounded-full flex items-center justify-center">DMD</div>
+                        <div class="text-left">
+                            <h3 class="text-xl font-bold">DMD Clothing</h3>
+                            <p class="text-sm text-gray-400">Premium trousers, consciously crafted</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-2xl mx-auto">Premium trousers, consciously crafted in small batches using natural fabrics and meticulous finishing. Slow-fashion ethics, timeless silhouettes, and everyday comfort—made in India for people and the planet.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div>
+                        <h4 class="font-semibold mb-3">Shop</h4>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li><a href="#" class="hover:text-white">All Trousers</a></li>
+                            <li><a href="#" class="hover:text-white">Formal</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3">Help</h4>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-white">Refund Policy</a></li>
+                            <li><a href="#" class="hover:text-white">Terms & Condition</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3">About</h4>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li><a href="#" class="hover:text-white">Our Story</a></li>
+                            <li><a href="#" class="hover:text-white">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3">Contact</h4>
+                        <p class="text-gray-400 text-sm">+91-7744844867</p>
+                        <p class="text-gray-400 text-sm">dmdcc.onlinestore@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-800 pt-6">
+                    <div class="flex flex-wrap justify-center items-center gap-4 mb-4">
+                        <span class="text-gray-400 text-xs">We Accept:</span>
+                        <div class="flex gap-3">
+                            <span class="bg-white px-3 py-1 rounded text-xs font-bold text-blue-600">UPI</span>
+                            <span class="bg-white px-3 py-1 rounded text-xs font-bold text-blue-800">VISA</span>
+                            <span class="bg-white px-3 py-1 rounded text-xs font-bold text-orange-600">MasterCard</span>
+                            <span class="bg-white px-3 py-1 rounded text-xs font-bold text-blue-700">RUPAY</span>
+                            <span class="bg-white px-3 py-1 rounded text-xs font-bold text-purple-600">Wallets</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-400 text-sm">© DMD Clothing — Made consciously in India.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Show checkout page
+        function showCheckout() {
+            document.getElementById('checkoutPage').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            window.scrollTo(0, 0);
+        }
+
+        // Close checkout page
+        function closeCheckout() {
+            document.getElementById('checkoutPage').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Change main image
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src.replace('200', '800');
+            document.querySelectorAll('.grid.grid-cols-4 > div').forEach(div => {
+                div.classList.remove('border-gray-800');
+                div.classList.add('border-transparent', 'hover:border-gray-300');
+            });
+            event.target.parentElement.classList.remove('border-transparent', 'hover:border-gray-300');
+            event.target.parentElement.classList.add('border-gray-800');
+        }
+
+        // Select size
+        function selectSize(btn) {
+            document.querySelectorAll('.size-btn').forEach(b => {
+                b.classList.remove('border-gray-900', 'bg-gray-900', 'text-white');
+                b.classList.add('border-gray-300', 'text-gray-700');
+            });
+            btn.classList.remove('border-gray-300', 'text-gray-700');
+            btn.classList.add('border-gray-900', 'bg-gray-900', 'text-white');
+        }
+
+        // Color selection
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                const colorName = this.dataset.color.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                document.getElementById('selectedColor').textContent = `Selected: ${colorName}`;
+            });
+        });
+
+        // Add to cart
+        let cartCount = 0;
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            cartCount++;
+            const cartCountEl = document.getElementById('cartCount');
+            cartCountEl.textContent = cartCount;
+            cartCountEl.classList.remove('hidden');
+            
+            // Animation feedback
+            this.textContent = 'Added to Cart! ✓';
+            this.classList.add('bg-green-600');
+            setTimeout(() => {
+                this.textContent = 'Add to Cart';
+                this.classList.remove('bg-green-600');
+            }, 2000);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                
+                // Remove active class from all buttons and content
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                    content.classList.add('hidden');
+                });
+                
+                // Add active class to clicked button and corresponding content
+                this.classList.add('active');
+                const targetContent = document.getElementById(tabId);
+                if (targetContent) {
+                    targetContent.classList.remove('hidden');
+                    setTimeout(() => {
+                        targetContent.classList.add('active');
+                    }, 10);
+                }
+            });
+        });
+
+        // Sign-up modal functions
+        function closeSignupModal() {
+            document.getElementById('signupModal').classList.add('hidden');
+        }
+
+        // Sign-up form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for signing up! Welcome to DMD Clothing!');
+            closeSignupModal();
+        });
+
+        // Toggle review form
+        function toggleReviewForm() {
+            const form = document.getElementById('reviewForm');
+            if (form.classList.contains('hidden')) {
+                form.classList.remove('hidden');
+                setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+            } else {
+                form.classList.add('hidden');
+            }
+        }
+
+        // Star rating functionality
+        document.querySelectorAll('.star-rating').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.dataset.rating;
+                document.querySelectorAll('.star-rating').forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.remove('text-gray-300');
+                        s.classList.add('text-yellow-400');
+                    } else {
+                        s.classList.remove('text-yellow-400');
+                        s.classList.add('text-gray-300');
+                    }
+                });
+            });
+        });
+
+        // Toggle Analysis Section
+        function toggleAnalysis() {
+            const analysisSection = document.getElementById('detailedAnalysis');
+            const toggleBtn = document.getElementById('analysisToggleBtn');
+            const arrow = document.getElementById('analysisArrow');
+            
+            if (analysisSection.classList.contains('hidden')) {
+                analysisSection.classList.remove('hidden');
+                toggleBtn.querySelector('span').textContent = 'Hide Analysis';
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                analysisSection.classList.add('hidden');
+                toggleBtn.querySelector('span').textContent = 'View Analysis';
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Load More Reviews Function
+        function loadMoreReviews() {
+            const moreReviewsSection = document.getElementById('moreReviews');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            
+            if (moreReviewsSection.classList.contains('hidden')) {
+                // Show more reviews with smooth animation
+                moreReviewsSection.classList.remove('hidden');
+                setTimeout(() => {
+                    moreReviewsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+                
+                // Update button text
+                loadMoreBtn.innerHTML = `
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                    </svg>
+                    Show Less Reviews
+                `;
+            } else {
+                // Hide more reviews
+                moreReviewsSection.classList.add('hidden');
+                
+                // Update button text
+                loadMoreBtn.innerHTML = `
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                    Load More Reviews
+                `;
+                
+                // Scroll back to the first set of reviews
+                document.querySelector('.review-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Image Slider Functionality
+        const productImages = [
+            'https://image.cdn.shpy.in/438426/CharcoalBlack_Image1-1753213250944.jpeg?width=800&format=webp',
+            'https://image.cdn.shpy.in/438426/CharcoalBlack_Image2-1753213251611.jpeg?width=800&format=webp',
+            'https://image.cdn.shpy.in/438426/CharcoalBlack_Image3-1753213252837.jpeg?width=800&format=webp',
+            'https://image.cdn.shpy.in/438426/CharcoalBlack_Image4-1753213253656.jpeg?width=800&format=webp',
+            'https://image.cdn.shpy.in/438426/CharcoalBlack_Image5-1753213254501.jpeg?width=800&format=webp',
+            'https://image.cdn.shpy.in/438426/CharcoalBlack_Image7-1753213255124.jpeg?width=800&format=webp'
+        ];
+        let currentImageIndex = 0;
+
+        function updateImage(index) {
+            const mainImage = document.getElementById('mainImage');
+            const indexDisplay = document.getElementById('currentImageIndex');
+            
+            // Update image with smooth transition
+            mainImage.style.opacity = '0';
+            setTimeout(() => {
+                mainImage.src = productImages[index];
+                mainImage.style.opacity = '1';
+                indexDisplay.textContent = index + 1;
+                currentImageIndex = index;
+            }, 200);
+        }
+
+        function nextImage() {
+            const nextIndex = (currentImageIndex + 1) % productImages.length;
+            updateImage(nextIndex);
+        }
+
+        function previousImage() {
+            const prevIndex = (currentImageIndex - 1 + productImages.length) % productImages.length;
+            updateImage(prevIndex);
+        }
+
+        // Add smooth image transition CSS
+        document.getElementById('mainImage').style.transition = 'opacity 0.3s ease';
+    </script>
+</body>
+</html>
